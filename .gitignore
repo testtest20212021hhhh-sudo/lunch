@@ -1,0 +1,18 @@
+# 依賴與建置產物
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# 環境變數（切勿提交）
+.env
+.env.*
+!.env.example
+
+# 原始編輯器／系統
+.DS_Store
+.idea/
+.vscode/
+*.log

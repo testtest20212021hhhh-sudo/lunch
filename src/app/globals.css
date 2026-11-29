@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2ede3;
+  --color-slip: #fffdf7;
+  --color-ink: #17140f;
+  --color-ink-soft: #3b352c;
+  --color-chop: #c6321c;
+  --color-chop-dark: #9c2413;
+  --color-jade: #1c6b4f;
+  --color-amber: #e8a33d;
+  --color-warmgrey: #8b8175;
+  --color-rule: #ddd4c4;
+
+  --font-display: "Noto Serif TC", "Songti TC", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(198, 50, 28, 0.045), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(28, 107, 79, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* 紙張顆粒 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 收據齒孔邊 */
+.perforated {
+  --hole: 12px;
+  background:
+    radial-gradient(circle at 50% 0, transparent 6px, var(--color-slip) 6.5px) top / var(--hole) var(--hole) repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 6px, var(--color-slip) 6.5px) bottom / var(--hole) var(--hole) repeat-x;
+  background-color: transparent;
+  filter: drop-shadow(0 10px 22px rgba(23, 20, 15, 0.14));
+}
+
+.slip {
+  background-color: var(--color-slip);
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(139, 129, 117, 0.14) 27px 28px);
+}
+
+.leader {
+  flex: 1;
+  margin: 0 0.5rem;
+  border-bottom: 1.5px dotted rgba(139, 129, 117, 0.65);
+  transform: translateY(-0.28rem);
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-24deg) scale(2.4);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-11deg) scale(0.94);
+  }
+  75% {
+    transform: rotate(-13deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+.stamp {
+  animation: stamp-in 0.62s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise-in 0.5s ease-out both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.live-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .stamp,
+  .rise,
+  .live-dot {
+    animation: none !important;
+  }
+}
